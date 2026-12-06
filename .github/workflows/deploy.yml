@@ -1,0 +1,40 @@
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ] 
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository
+        uses: actions/checkout@v4
+
+      - name: Install, build, and upload your site
+        uses: withastro/action@v3 # Astro's official deployment action
+        env:
+          PUBLIC_SHOPIFY_STOREFRONT_TOKEN: ${{ vars.PUBLIC_SHOPIFY_STOREFRONT_TOKEN }}
+          PUBLIC_SHOPIFY_STORE_DOMAIN: ${{ vars.PUBLIC_SHOPIFY_STORE_DOMAIN }}
+          PUBLIC_ADMIN_PW_SALT: ${{ vars.PUBLIC_ADMIN_PW_SALT }}
+          PUBLIC_ADMIN_PW_HASH: ${{ vars.PUBLIC_ADMIN_PW_HASH }}
+        with:
+          node-version: 22 # <-- This forces the Astro action to use Node 22 internally!
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
