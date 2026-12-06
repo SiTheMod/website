@@ -5,7 +5,9 @@ import Compress from 'astro-compress';
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://1upcustomsandrepairs.co.uk',
+    // site: 'https://1upcustomsandrepairs.co.uk',
+    site: 'HTTPS://SITHEMOD.GITHUB.IO',
+    base: '/si-website/',
     trailingSlash: 'always',
     i18n: {
         defaultLocale: 'en',
