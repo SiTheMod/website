@@ -1,0 +1,323 @@
+---
+// src/components/Header.astro
+import {
+  getLangFromUrl,
+  getLocalizedPath,
+  hasEnglishPage,
+  isExcludedFromI18n,
+  LANG_STORAGE_KEY,
+  stripLocalePrefix,
+  useTranslations,
+  type Locale,
+} from "../i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const lang: Locale = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const pathname = Astro.url.pathname;
+const cleanPathname = stripLocalePrefix(pathname);
+const isExcluded = isExcludedFromI18n(pathname);
+const enExists = hasEnglishPage(pathname);
+const showLangSwitcher = !isExcluded && (enExists || lang === "en");
+
+const l = (path: string) => getLocalizedPath(path, lang);
+const svHref = getLocalizedPath(pathname, "en");
+const enHref = getLocalizedPath(pathname, "en");
+
+// Helper function to check if a link is active across locales
+const isActive = (path: string) => {
+  if (path === "/" && cleanPathname === "/") return true;
+  if (path !== "/" && cleanPathname.startsWith(path)) return true;
+  return false;
+};
+---
+
+<header>
+  <div class="container">
+    <nav>
+      <a href={l("/")} class="logo">
+        <img
+          src="/dist/logo.png"
+          alt="logo"
+          style="width: 150px; height:80px;"
+        />
+      </a>
+
+      <!-- Move the accessible label to the checkbox input and clean the label -->
+      <input
+        type="checkbox"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label={t("nav.menuAriaLabel")}
+      />
+      <label for="menu-toggle" class="menu-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <label for="menu-toggle" class="menu-overlay" aria-hidden="true"></label>
+
+      <ul class="nav-links">
+        <li class="dropdown">
+          <a href={l("/#services")} class="dropbtn">
+            <span>{t("nav.services")}</span> <span class="drop-arrow">▼</span>
+          </a>
+          <ul class="dropdown-content">
+            <li>
+              <a
+                href={l("/business/")}
+                style="color: var(--accent); font-weight: 700;"
+              >
+                {t("nav.dropdown.b2b")}
+              </a>
+            </li>
+            <li>
+              <a
+                href={l("/sell-controllers/")}
+                style="color: #4ade80; font-weight: 700;"
+              >
+                {t("nav.dropdown.buyback")}
+              </a>
+            </li>
+            <li style="border-top: 1px solid var(--border); margin: 5px 0;"></li>
+            <li>
+              <a
+                href={l("/services/hdmi-port-replacement/")}
+                style="color: var(--accent); font-weight: 600;"
+              >
+                {t("nav.dropdown.hdmi")}
+              </a>
+            </li>
+            <li>
+              <a
+                href={l("/services/overheating/")}
+                style="color: #ef4444; font-weight: 700;"
+              >
+                {t("nav.dropdown.overheating")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/services/tmr-sticks/")}>{t("nav.dropdown.tmr")}</a>
+            </li>
+            <li>
+              <a href={l("/services/joycon-repair/")}>
+                {t("nav.dropdown.joycon")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/services/console-cleaning/")}>
+                {t("nav.dropdown.cleaning")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/services/custom-mods/")}>
+                {t("nav.dropdown.customMods")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/services/cartridge-battery-replacement/")}>
+                {t("nav.dropdown.cartridge")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/services/electronics-repair/")}>
+                {t("nav.dropdown.electronics")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/services/ps2-repair/")}>
+                {t("nav.dropdown.ps2")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/services/ps1-ps2-repair/")}>
+                {t("nav.dropdown.ps1ps2")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/services/xbox-360-hall-effect/")}>
+                {t("nav.dropdown.xbox360")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/services/game-gear/")}>
+                {t("nav.dropdown.gamegear")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/services/gamecube-picoboot/")}>
+                {t("nav.dropdown.picoboot")}
+              </a>
+            </li>
+            <li style="border-top: 1px solid var(--border); margin: 5px 0;"></li>
+            <li>
+              <a
+                href={l("/services/mail-in/")}
+                style="color: var(--accent); font-weight: 600;"
+              >
+                {t("nav.dropdown.mailIn")}
+              </a>
+            </li>
+            <li>
+              <a href={l("/#services")}>{t("nav.dropdown.allPrices")}</a>
+            </li>
+            <li>
+              <a href={l("/services/free-repair/")}>
+                {t("nav.dropdown.freeRepair")}
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a
+            href={l("/business/")}
+            style={
+              isActive("/business")
+                ? "color: var(--accent); font-weight: 700;"
+                : ""
+            }
+          >
+            {t("nav.b2b")}
+          </a>
+        </li>
+        <li>
+          <a href={l("/#book")} class="nav-cta" id="book">
+            {t("nav.book")}
+          </a>
+        </li>
+        <li>
+          <a href={l("/products/")} class="nav-cta">
+            {t("nav.shop")}
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="nav-city-desktop">{t("nav.location")}</div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .lang-option {
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition:
+      color 0.2s,
+      background 0.2s;
+  }
+
+  .lang-option:hover {
+    color: var(--text-main);
+  }
+
+  .lang-option.is-active {
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+  }
+
+  .lang-sep {
+    color: var(--border);
+    font-weight: 400;
+    user-select: none;
+  }
+
+  @media (max-width: 850px) {
+    .logo {
+      order: 1;
+    }
+
+    .nav-right {
+      order: 2;
+      margin-left: auto;
+      margin-right: 0.5rem;
+    }
+
+    .menu-icon {
+      order: 3;
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ storageKey: LANG_STORAGE_KEY }}>
+  (function () {
+    function initMenu() {
+      const menuToggle = document.getElementById("menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      const dropdown = document.querySelector(".dropdown");
+
+      document.querySelectorAll("[data-lang-choice]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const chosen = el.getAttribute("data-lang-choice");
+          if (chosen === "en" || chosen === "en") {
+            try {
+              window.localStorage.setItem(storageKey, chosen);
+            } catch (e) {}
+          }
+        });
+      });
+
+      if (!menuToggle) return;
+
+      menuToggle.addEventListener("change", () => {
+        if (menuToggle.checked) {
+          document.body.classList.add("menu-open");
+        } else {
+          document.body.classList.remove("menu-open");
+        }
+      });
+
+      if (navLinks) {
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            if (
+              link.classList.contains("dropbtn") &&
+              window.innerWidth <= 850
+            ) {
+              e.preventDefault();
+              if (dropdown) {
+                dropdown.classList.toggle("is-collapsed");
+              }
+              return;
+            }
+            menuToggle.checked = false;
+            document.body.classList.remove("menu-open");
+          });
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initMenu);
+    } else {
+      initMenu();
+    }
+  })();
+</script>

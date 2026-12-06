@@ -1,0 +1,145 @@
+---
+// src/layouts/BlogLayout.astro
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import MainLayout from "./MainLayout.astro";
+import { getLangFromUrl, getLocalizedPath, type Locale } from "../i18n";
+
+interface Props {
+  frontmatter: any;
+  lang?: Locale;
+}
+
+const { frontmatter, lang: propLang } = Astro.props;
+const lang: Locale = propLang ?? frontmatter.lang ?? getLangFromUrl(Astro.url);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const blogSuffix =
+  lang === "en" ? "1upcustomsandrepairs Blog" : "1upcustomsandrepairs Blogg";
+const pageTitle = frontmatter.title.includes("1upcustomsandrepairs")
+  ? frontmatter.title
+  : `${frontmatter.title} | ${blogSuffix}`;
+
+const rawCanonicalUrl = frontmatter.canonicalUrl || Astro.url.href;
+const canonicalUrl = (() => {
+  try {
+    const parsed = new URL(
+      rawCanonicalUrl,
+      "https://1upcustomsandrepairs.co.uk",
+    );
+    if (
+      !parsed.pathname.endsWith("/") &&
+      !parsed.pathname.split("/").pop()?.includes(".")
+    ) {
+      parsed.pathname = `${parsed.pathname}/`;
+    }
+    return parsed.href;
+  } catch {
+    return rawCanonicalUrl.endsWith("/")
+      ? rawCanonicalUrl
+      : `${rawCanonicalUrl}/`;
+  }
+})();
+
+const blogPostingSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: frontmatter.title,
+  description: frontmatter.description,
+  url: canonicalUrl,
+  datePublished: frontmatter.isoDate || frontmatter.pubDate || "2026-01-01",
+  author: {
+    "@type": "Organization",
+    name: "1upcustomsandrepairs",
+    url: "https://1upcustomsandrepairs.co.uk",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "1upcustomsandrepairs",
+    url: "https://1upcustomsandrepairs.co.uk",
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": canonicalUrl,
+  },
+};
+
+const dateLabel = lang === "en" ? "Published:" : "Publicerat:";
+const locationLabel =
+  lang === "en" ? "Location: Stockport" : "Plats: Stockport";
+const ctaTitle =
+  lang === "en"
+    ? "Need help with your device?"
+    : "Behöver du hjälp med din enhet?";
+const ctaDesc =
+  lang === "en"
+    ? "We repair controllers, consoles, and electronics in Stockport or via mail-in service across England."
+    : "Vi lagar kontroller, konsoler och annan elektronik i Stockport eller via post.";
+const ctaButton = lang === "en" ? "BOOK REPAIR HERE" : "BOKA REPARATION HÄR";
+const ctaSms =
+  lang === "en" ? "Or text 079-032 06 05" : "Eller SMS:a 079-032 06 05";
+---
+
+<MainLayout
+  lang={lang}
+  title={pageTitle}
+  canonicalUrl={canonicalUrl}
+  keywords={frontmatter.keywords}
+  ogTitle={frontmatter.ogTitle || frontmatter.title}
+  ogDescription={frontmatter.ogDescription || frontmatter.description}
+  ogType="article"
+  description={frontmatter.description}
+  jsonLd={blogPostingSchema}
+>
+  <Header lang={lang} />
+  <main class="container">
+    <article style="padding: 4rem 0;">
+      <header style="text-align: center; margin-bottom: 3rem; background: transparent; border: none; position: static;">
+        <span class="price-badge">{frontmatter.badge || "Case Study"}</span>
+        <h1 style="font-size: 3rem; margin: 1rem 0;">{frontmatter.title}</h1>
+        <p style="color: var(--text-dim);">
+          {dateLabel}{" "}
+          {frontmatter.displayDate ||
+            frontmatter.pubDate ||
+            (lang === "en" ? "Recently" : "Nyligen")}{" "}
+          | {locationLabel}
+        </p>
+      </header>
+
+      <div style="max-width: 800px; margin: 0 auto;">
+        {/* THE MAGIC SLOT: Compiled markdown or structured sections are injected here */}
+        <div class="blog-content">
+          <slot />
+        </div>
+
+        <div class="contact-card" style="margin-top: 4rem;">
+          <h2>{ctaTitle}</h2>
+          <p>{ctaDesc}</p>
+          <a
+            href={l("/#book")}
+            class="submit-btn"
+            style="text-decoration: none; display: inline-block; margin-top: 1rem;"
+          >
+            {ctaButton}
+          </a>
+          <p style="margin-top: 1rem; font-size: 0.8rem;">{ctaSms}</p>
+        </div>
+      </div>
+    </article>
+  </main>
+  <Footer lang={lang} />
+</MainLayout>
+
+<style is:global>
+  /* Optional: Tweak Markdown Elements globally inside your blog posts */
+  .blog-content p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .blog-content h2 {
+    color: var(--accent);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+</style>
