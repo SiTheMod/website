@@ -7,7 +7,7 @@ import Compress from 'astro-compress';
 export default defineConfig({
     // site: 'https://1upcustomsandrepairs.co.uk',
     site: 'HTTPS://SITHEMOD.GITHUB.IO',
-    base: '/si-website/',
+    base: '/si-website',
     trailingSlash: 'always',
     i18n: {
         defaultLocale: 'en',
