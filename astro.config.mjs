@@ -4,9 +4,9 @@ import sitemap from '@astrojs/sitemap';
 import Compress from 'astro-compress';
 
 // https://astro.build/config
+
 export default defineConfig({
-    // site: 'https://1upcustomsandrepairs.co.uk',
-    site: 'HTTPS://SITHEMOD.GITHUB.IO',
+    site: 'https://sithemod.github.io',
     base: '/website',
     trailingSlash: 'always',
     i18n: {
