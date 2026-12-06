@@ -63,13 +63,13 @@ const isActive = (path: string) => {
 
       <ul class="nav-links">
         <li class="dropdown">
-          <a href={l("/#services")} class="dropbtn">
+          <a href={l(`${import.meta.env.BASE_URL}#services`)} class="dropbtn">
             <span>{t("nav.services")}</span> <span class="drop-arrow">▼</span>
           </a>
           <ul class="dropdown-content">
             <li>
               <a
-                href={l("/business/")}
+                href={l(`${import.meta.env.BASE_URL}/business/`)}
                 style="color: var(--accent); font-weight: 700;"
               >
                 {t("nav.dropdown.b2b")}
@@ -77,7 +77,7 @@ const isActive = (path: string) => {
             </li>
             <li>
               <a
-                href={l("/sell-controllers/")}
+                href={l(`${import.meta.env.BASE_URL}/sell-controllers/`)}
                 style="color: #4ade80; font-weight: 700;"
               >
                 {t("nav.dropdown.buyback")}
@@ -86,7 +86,9 @@ const isActive = (path: string) => {
             <li style="border-top: 1px solid var(--border); margin: 5px 0;"></li>
             <li>
               <a
-                href={l("/services/hdmi-port-replacement/")}
+                href={l(
+                  `${import.meta.env.BASE_URL}/services/hdmi-port-replacement/`,
+                )}
                 style="color: var(--accent); font-weight: 600;"
               >
                 {t("nav.dropdown.hdmi")}
@@ -94,77 +96,107 @@ const isActive = (path: string) => {
             </li>
             <li>
               <a
-                href={l("/services/overheating/")}
+                href={l(`${import.meta.env.BASE_URL}/services/overheating/`)}
                 style="color: #ef4444; font-weight: 700;"
               >
                 {t("nav.dropdown.overheating")}
               </a>
             </li>
             <li>
-              <a href={l("/services/tmr-sticks/")}>{t("nav.dropdown.tmr")}</a>
+              <a href={l(`${import.meta.env.BASE_URL}/services/tmr-sticks/`)}>
+                {t("nav.dropdown.tmr")}
+              </a>
             </li>
             <li>
-              <a href={l("/services/joycon-repair/")}>
+              <a
+                href={l(`${import.meta.env.BASE_URL}/services/joycon-repair/`)}
+              >
                 {t("nav.dropdown.joycon")}
               </a>
             </li>
             <li>
-              <a href={l("/services/console-cleaning/")}>
+              <a
+                href={l(
+                  `${import.meta.env.BASE_URL}/services/console-cleaning/`,
+                )}
+              >
                 {t("nav.dropdown.cleaning")}
               </a>
             </li>
             <li>
-              <a href={l("/services/custom-mods/")}>
+              <a href={l(`${import.meta.env.BASE_URL}/services/custom-mods/`)}>
                 {t("nav.dropdown.customMods")}
               </a>
             </li>
             <li>
-              <a href={l("/services/cartridge-battery-replacement/")}>
+              <a
+                href={l(
+                  `${import.meta.env.BASE_URL}/services/cartridge-battery-replacement/`,
+                )}
+              >
                 {t("nav.dropdown.cartridge")}
               </a>
             </li>
             <li>
-              <a href={l("/services/electronics-repair/")}>
+              <a
+                href={l(
+                  `${import.meta.env.BASE_URL}/services/electronics-repair/`,
+                )}
+              >
                 {t("nav.dropdown.electronics")}
               </a>
             </li>
             <li>
-              <a href={l("/services/ps2-repair/")}>{t("nav.dropdown.ps2")}</a>
+              <a href={l(`${import.meta.env.BASE_URL}/services/ps2-repair/`)}>
+                {t("nav.dropdown.ps2")}
+              </a>
             </li>
             <li>
-              <a href={l("/services/ps1-ps2-repair/")}>
+              <a
+                href={l(`${import.meta.env.BASE_URL}/services/ps1-ps2-repair/`)}
+              >
                 {t("nav.dropdown.ps1ps2")}
               </a>
             </li>
             <li>
-              <a href={l("/services/xbox-360-hall-effect/")}>
+              <a
+                href={l(
+                  `${import.meta.env.BASE_URL}/services/xbox-360-hall-effect/`,
+                )}
+              >
                 {t("nav.dropdown.xbox360")}
               </a>
             </li>
             <li>
-              <a href={l("/services/game-gear/")}>
+              <a href={l(`${import.meta.env.BASE_URL}/services/game-gear/`)}>
                 {t("nav.dropdown.gamegear")}
               </a>
             </li>
             <li>
-              <a href={l("/services/gamecube-picoboot/")}>
+              <a
+                href={l(
+                  `${import.meta.env.BASE_URL}/services/gamecube-picoboot/`,
+                )}
+              >
                 {t("nav.dropdown.picoboot")}
               </a>
             </li>
             <li style="border-top: 1px solid var(--border); margin: 5px 0;"></li>
             <li>
               <a
-                href={l("/services/mail-in/")}
+                href={l(`${import.meta.env.BASE_URL}/services/mail-in/`)}
                 style="color: var(--accent); font-weight: 600;"
               >
                 {t("nav.dropdown.mailIn")}
               </a>
             </li>
             <li>
-              <a href={l("/#services")}>{t("nav.dropdown.allPrices")}</a>
+              <a href={l(`${import.meta.env.BASE_URL}/#services`)}>
+                {t("nav.dropdown.allPrices")}
+              </a>
             </li>
             <li>
-              <a href={l("/services/free-repair/")}>
+              <a href={l(`${import.meta.env.BASE_URL}/services/free-repair/`)}>
                 {t("nav.dropdown.freeRepair")}
               </a>
             </li>
@@ -172,7 +204,7 @@ const isActive = (path: string) => {
         </li>
         <li>
           <a
-            href={l("/business/")}
+            href={l(`${import.meta.env.BASE_URL}/business/`)}
             style={
               isActive("/business")
                 ? "color: var(--accent); font-weight: 700;"
@@ -183,12 +215,16 @@ const isActive = (path: string) => {
           </a>
         </li>
         <li>
-          <a href={l("/#book")} class="nav-cta" id="book">
+          <a
+            href={l(`${import.meta.env.BASE_URL}/#book`)}
+            class="nav-cta"
+            id="book"
+          >
             {t("nav.book")}
           </a>
         </li>
         <li>
-          <a href={l("/products/")} class="nav-cta">
+          <a href={l(`${import.meta.env.BASE_URL}/products/`)} class="nav-cta">
             {t("nav.shop")}
           </a>
         </li>
